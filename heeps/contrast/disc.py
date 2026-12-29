@@ -216,10 +216,6 @@ def create_disc_sequence(
         psf=psf_OFF,
         normalize_psf=False,  # to account for difference between throughput of the coronagraph and the off-axis PSF
         nproc=conf["cpu_count"],
-        mask_val=0,
-        edge_blend="interp",
-        interp_zeros=True,
-        ker=1,
         imlib=imlib,
     )
 
