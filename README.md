@@ -38,7 +38,7 @@ The versions under which the code is currently maintained are
 [![Numpy](https://img.shields.io/badge/Numpy-1.26.4-brightgreen.svg)]()
 [![Scipy](https://img.shields.io/badge/Scipy-1.15.0-brightgreen.svg)]()
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-3.10.6-brightgreen.svg)]()  
-[![Vip-hci](https://img.shields.io/badge/Vip_hci-1.6.2-brightgreen.svg)]()
+[![Vip-hci](https://img.shields.io/badge/Vip_hci-2.1.2-brightgreen.svg)]()
 [![Photutils](https://img.shields.io/badge/Photutils-2.1.0-brightgreen.svg)]()
 [![Astropy](https://img.shields.io/badge/Astropy-6.1.7-brightgreen.svg)]()
 [![Skimage](https://img.shields.io/badge/Skimage-0.24.0-brightgreen.svg)]()
