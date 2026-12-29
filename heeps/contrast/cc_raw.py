@@ -36,10 +36,9 @@ def cc_raw(dir_output='output_files', band='L', mode='RAVC', pscale=5.47,
     # angular separation in arcsec
     sep = pscale*1e-3*np.arange(rim)
     # radial profiles
-    off = get_radial_profile(psf_OFF, (rim,rim), 1)[:-1]
     raw = get_radial_profile(psf_ON_avg, (rim,rim), 1)[:-1]
     # normalize by the peak of the off-axis PSF radial profile
-    raw /= np.max(off)
+    raw /= np.max(psf_OFF)
     # tag
     # tag = '_%s'%tag.replace('/', '_') if tag != None else ''
     tag = '' if tag == None or tag == '' else '_%s'%tag.replace('/', '_')

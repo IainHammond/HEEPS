@@ -479,8 +479,8 @@ def get_r_dist(nx,ny,xo,yo):
         distance from the center (xo,yo). 
     '''
     
-    x = np.linspace(0, nx, nx)-xo-1
-    y = np.linspace(0, ny, ny)-yo-1
+    x = np.arange(nx) - xo
+    y = np.arange(ny) - yo
     x, y = np.meshgrid(x, y)
     
     return np.sqrt(x**2+y**2)
@@ -506,7 +506,7 @@ def get_radial_profile(img, xoyo, nbin, disp=0):
     r_max = np.max(r) # radius of the image
     r_max = np.max(r[xo,:])
     
-    npts=int(r_max/nbin)
+    npts = int(r_max/nbin) + 1
     O=np.ones((nx,ny))
     Z=np.zeros((nx,ny))
     Profile=np.zeros(npts)
@@ -526,7 +526,7 @@ def get_radial_profile(img, xoyo, nbin, disp=0):
         val_max=np.max(img)
         
         for k in range(0,npts-1,1):
-            M=np.where(r>nbin*k, O, Z)*np.where(r<nbin*(k+1), O, Z)
+            M=np.where(r>=nbin*(k-0.5), O, Z)*np.where(r<nbin*(k+0.5), O, Z)
             Profile[k]=np.sum(img*M)/np.sum(M)
             
             plt.figure(disp)
@@ -544,7 +544,7 @@ def get_radial_profile(img, xoyo, nbin, disp=0):
         plt.imshow(img, interpolation='none', vmin=val_min, vmax=val_max)
     
     for k in range(0,npts-1,1):
-        M=np.where(r>nbin*k, O, Z)*np.where(r<nbin*(k+1), O, Z)
+        M=np.where(r>=nbin*(k-0.5), O, Z)*np.where(r<nbin*(k+0.5), O, Z)
         Profile[k]=np.sum(img*M)/np.sum(M)   
     
     return Profile
