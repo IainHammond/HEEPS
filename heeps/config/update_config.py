@@ -78,32 +78,32 @@ def update_config(band='L', band_specs={'L':{}}, mode='RAVC', lam=3.8e-6,
 
         if band in ['L', 'M']:
             if conf['mode'] in ['RAVC']:
-                conf['f_lyot_stop'] = Path(conf['f_lyot_stop']) /\
+                conf['f_lyot_stop'] = Path(conf['dir_input']) /\
                      COLD_STOPS['RLS-LM']['f_lyot_stop']
 
             elif conf['mode'] in ['CVC']:
                 # see also backup stop CLS-LM-b
-                conf['f_lyot_stop'] = Path(conf['f_lyot_stop']) /\
+                conf['f_lyot_stop'] = Path(conf['dir_input']) /\
                     COLD_STOPS['CLS-LM']['f_lyot_stop']
             elif conf['mode'] in ['CLC']:
-                conf['f_lyot_stop'] = Path(conf['f_lyot_stop']) / \
+                conf['f_lyot_stop'] = Path(conf['dir_input']) / \
                     COLD_STOPS['ULS-LM']['f_lyot_stop']
             elif conf['mode'] in ['IMG']:
-                conf['f_lyot_stop'] = Path(conf['f_lyot_stop']) / \
+                conf['f_lyot_stop'] = Path(conf['dir_input']) / \
                     COLD_STOPS['SPM-LM']['f_lyot_stop']
             else:
                 print('   no auto-selected Lyot stop for mode=%s'%conf['mode'])
         elif band in ['N1', 'N2']:
             if conf['mode'] in ['CVC']:
                 # see also backup stop CLS-N-b
-                conf['f_lyot_stop'] = Path(conf['f_lyot_stop']) / \
+                conf['f_lyot_stop'] = Path(conf['dir_input']) / \
                     COLD_STOPS['CLS-N']['f_lyot_stop']
             elif conf['mode'] in ['CLC']:
-                conf['f_lyot_stop'] = Path(conf['f_lyot_stop']) / \
+                conf['f_lyot_stop'] = Path(conf['dir_input']) / \
                     COLD_STOPS['ULS-N']['f_lyot_stop']
             elif conf['mode'] in ['IMG']:
                 # see also backup stop SPM-N-b
-                conf['f_lyot_stop'] = Path(conf['f_lyot_stop']) / \
+                conf['f_lyot_stop'] = Path(conf['dir_input']) / \
                     COLD_STOPS['SPM-N']['f_lyot_stop']
         else:
                 print('   no auto-selected Lyot stop for mode=%s'%conf['mode'])
@@ -117,7 +117,7 @@ def update_config(band='L', band_specs={'L':{}}, mode='RAVC', lam=3.8e-6,
             print(" [ WARNING ] Lyot stop name is set via select_lyot and f_lyot_stop file "
                   f"({conf['f_lyot_stop']}) is also found. Using select_lyot.")
 
-        conf['f_lyot_stop'] = Path(conf['f_lyot_stop']) / \
+        conf['f_lyot_stop'] = Path(conf['dir_input']) / \
             COLD_STOPS[conf['select_lyot']]['f_lyot_stop']
 
     return conf
